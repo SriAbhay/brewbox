@@ -1,541 +1,71 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>BREWBOX | Jewellery Store</title>
-
+<meta name="theme-color" content="#087fe0">
+<title>Brewbox | Shop Smart. Live Better.</title>
 <style>
-* {
-  margin: 0;
-  padding: 0;
-  box-sizing: border-box;
-  font-family: Arial, sans-serif;
-}
-
-body {
-  background: #fffaf3;
-  color: #29231d;
-}
-
-header {
-  background: #211b16;
-  color: white;
-  padding: 20px 7%;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  position: sticky;
-  top: 0;
-  z-index: 10;
-}
-
-.logo {
-  height: 55px;
-  width: auto;
-  max-width: 180px;
-  object-fit: contain;
-  background: white;
-  padding: 3px;
-  border-radius: 6px;
-  display: block;
-}
-nav a {
-  color: white;
-  text-decoration: none;
-  margin-left: 22px;
-  font-size: 14px;
-}
-
-.hero {
-  min-height: 400px;
-  background: linear-gradient(90deg,
-  rgba(0,0,0,.75), rgba(0,0,0,.1)),
-  url('https://images.unsplash.com/photo-1617038220319-276d3cfab638?w=1400');
-  background-size: cover;
-  background-position: center;
-  display: flex;
-  align-items: center;
-  padding: 60px 8%;
-  color: white;
-}
-
-.hero h1 {
-  font-size: clamp(38px, 6vw, 65px);
-  color: #e5bd7c;
-}
-
-.hero p {
-  margin: 18px 0;
-  font-size: 18px;
-}
-
-.btn {
-  background: #c99c59;
-  color: #211b16;
-  padding: 12px 22px;
-  border: none;
-  border-radius: 5px;
-  cursor: pointer;
-  font-weight: bold;
-}
-
-section {
-  padding: 55px 7%;
-}
-
-.heading {
-  text-align: center;
-  font-size: 32px;
-  margin-bottom: 35px;
-  color: #88612f;
-}
-
-.products {
-  display: grid;
-  grid-template-columns: repeat(auto-fit,minmax(230px,1fr));
-  gap: 25px;
-}
-
-.card {
-  background: white;
-  border-radius: 12px;
-  overflow: hidden;
-  box-shadow: 0 4px 18px #00000012;
-  transition: .3s;
-}
-
-.card:hover {
-  transform: translateY(-5px);
-}
-
-.product-image {
-  height: 240px;
-  width: 100%;
-  object-fit: cover;
-  cursor: zoom-in;
-}
-
-.card-content {
-  padding: 18px;
-}
-
-.card h3 {
-  margin-bottom: 8px;
-}
-
-.price {
-  color: #a47737;
-  font-size: 20px;
-  font-weight: bold;
-  margin: 12px 0;
-}
-
-.card button {
-  margin: 4px 0;
-}
-
-.review-btn {
-  background: #29231d;
-  color: white;
-  padding: 10px;
-  border: none;
-  border-radius: 5px;
-  cursor: pointer;
-}
-
-.order-section {
-  background: #f1e8da;
-}
-
-.order-box {
-  max-width: 600px;
-  margin: auto;
-  background: white;
-  padding: 28px;
-  border-radius: 12px;
-}
-
-input, textarea {
-  width: 100%;
-  padding: 13px;
-  margin: 10px 0;
-  border: 1px solid #ddd;
-  border-radius: 5px;
-}
-
-textarea {
-  resize: vertical;
-}
-
-.cart-list {
-  margin-bottom: 20px;
-  line-height: 2;
-}
-
-#zoomModal {
-  display: none;
-  position: fixed;
-  inset: 0;
-  background: #000e;
-  z-index: 100;
-  align-items: center;
-  justify-content: center;
-  padding: 20px;
-}
-
-#zoomModal img {
-  max-width: 95%;
-  max-height: 85vh;
-  object-fit: contain;
-  cursor: zoom-in;
-  transition: transform .2s;
-}
-
-.close {
-  position: absolute;
-  top: 20px;
-  right: 30px;
-  color: white;
-  font-size: 35px;
-  cursor: pointer;
-}
-
-.review-area {
-  margin-top: 12px;
-  border-top: 1px solid #eee;
-  padding-top: 12px;
-}
-
-.review {
-  font-size: 13px;
-  background: #fff8ed;
-  padding: 10px;
-  margin: 7px 0;
-  border-radius: 5px;
-}
-
-footer {
-  background: #211b16;
-  color: white;
-  text-align: center;
-  padding: 30px;
-}
-
-footer span {
-  color: #d7ae67;
-}
-
-@media(max-width:600px) {
-  header {
-    flex-direction: column;
-    gap: 15px;
-  }
-
-  nav a {
-    margin: 0 7px;
-    font-size: 12px;
-  }
-
-  .hero {
-    min-height: 330px;
-  }
-}
+:root{--blue:#079ee8;--navy:#09275e;--ink:#172033;--muted:#64748b;--bg:#f4f7fb;--white:#fff;--line:#e5eaf1;--radius:16px}
+*{box-sizing:border-box}body{margin:0;font-family:Arial,Helvetica,sans-serif;color:var(--ink);background:var(--bg)}button,input,select,textarea{font:inherit}button{cursor:pointer;border:0}
+.topbar{background:var(--navy);color:#fff;text-align:center;padding:9px;font-size:13px}
+header{background:#fff;position:sticky;top:0;z-index:5;box-shadow:0 2px 12px #09275e12}
+.head{max-width:1200px;margin:auto;padding:14px 20px;display:flex;gap:20px;align-items:center}
+.logo{width:170px;height:72px;object-fit:contain}.search{flex:1;display:flex;background:#f1f5f9;border-radius:12px;overflow:hidden}.search input{width:100%;padding:14px;border:0;background:transparent;outline:0}.search button{background:var(--blue);color:white;padding:0 20px}
+.cartbtn{background:var(--navy);color:white;border-radius:12px;padding:13px 17px;font-weight:bold}
+.hero{max-width:1200px;margin:24px auto 16px;padding:35px 35px;border-radius:22px;background:linear-gradient(120deg,#08275e,#087fe0 70%,#30b8f2);color:white;display:flex;align-items:center;justify-content:space-between;gap:25px}
+.hero h1{font-size:clamp(28px,4vw,46px);margin:0 0 12px}.hero p{margin:0 0 22px;color:#e1f4ff;font-size:17px}.hero .cta{background:#fff;color:var(--navy);padding:13px 20px;border-radius:10px;font-weight:bold}.hero-art{font-size:95px;filter:drop-shadow(0 12px 15px #001a4c55)}
+.wrap{max-width:1200px;margin:24px auto;padding:0 20px}.sectionhead{display:flex;align-items:center;justify-content:space-between;margin-bottom:16px}.sectionhead h2{margin:0;font-size:24px}.cats{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:25px}.cat{background:white;border:1px solid var(--line);border-radius:12px;padding:13px 20px;color:var(--navy);font-weight:bold}
+.products{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}.product{background:white;border:1px solid var(--line);border-radius:16px;padding:16px;display:flex;flex-direction:column;min-height:255px}.pimg{height:120px;background:#edf7ff;border-radius:12px;display:grid;place-items:center;font-size:60px;margin-bottom:14px}.product h3{font-size:16px;margin:0 0 8px}.price{font-weight:bold;font-size:19px;color:var(--navy);margin:0 0 12px}.add{margin-top:auto;background:var(--blue);color:white;padding:11px;border-radius:10px;font-weight:bold}
+.cartpanel{background:white;border-radius:16px;border:1px solid var(--line);padding:20px;margin:24px 0}.cartitem{display:flex;justify-content:space-between;gap:12px;padding:12px 0;border-bottom:1px solid var(--line)}.qty button{background:#eaf5ff;border-radius:6px;padding:4px 9px;color:var(--navy)}.empty{color:var(--muted)}
+.checkout{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:18px}.checkout input,.checkout textarea{border:1px solid #d8e1eb;border-radius:10px;padding:12px;width:100%}.checkout textarea{grid-column:1/-1;min-height:75px}.locrow{grid-column:1/-1;display:flex;align-items:center;gap:12px;flex-wrap:wrap}.locbtn{background:#eaf5ff;color:var(--navy);padding:12px 15px;border-radius:10px;font-weight:bold}.locstatus{font-size:13px;color:var(--muted)}.orderbtn{grid-column:1/-1;background:#16a34a;color:white;padding:15px;border-radius:12px;font-weight:bold;font-size:16px}.note{font-size:12px;color:var(--muted);grid-column:1/-1;line-height:1.5}
+footer{background:var(--navy);color:#dbeafe;padding:25px;text-align:center;margin-top:35px}footer img{width:130px;background:#fff;border-radius:10px;padding:4px}
+@media(max-width:850px){.products{grid-template-columns:repeat(2,1fr)}.hero-art{font-size:65px}.logo{width:125px}.head{gap:10px}.cartbtn{padding:12px}}
+@media(max-width:540px){.head{flex-wrap:wrap}.logo{width:120px;height:55px}.search{order:3;flex-basis:100%}.hero{margin:15px;padding:24px}.hero-art{display:none}.products{gap:10px}.product{padding:11px}.pimg{height:90px;font-size:45px}.checkout{grid-template-columns:1fr}.checkout textarea,.locrow,.orderbtn,.note{grid-column:1}.wrap{padding:0 12px}.sectionhead h2{font-size:21px}}
 </style>
 </head>
-
 <body>
-
-<header>
-  <img src="bewbox-logo.jpeg" alt="Brewbox Logo" class="logo">
-  <nav>
-    <a href="#home">Home</a>
-    <a href="#shop">Collection</a>
-    <a href="#order">Order</a>
-  </nav>
-</header>
-
-<div class="hero" id="home">
-  <div>
-    <h1>Elegance That<br>Shines Forever</h1>
-    <p>Discover Your Perfect Jewellery Collection</p>
-    <a href="#shop"><button class="btn">Explore Collection</button></a>
-  </div>
-</div>
-
-<section id="shop">
-  <h2 class="heading">Our Jewellery Collection</h2>
-  <div class="products" id="productList"></div>
-</section>
-
-<section class="order-section" id="order">
-  <h2 class="heading">Place Your Order</h2>
-
-  <div class="order-box">
-    <h3>Your Shopping Cart</h3>
-    <div class="cart-list" id="cartList">
-      No products selected.
-    </div>
-
-    <h3>Customer Details</h3>
-
-    <form id="orderForm">
-      <input id="customerName"
-        placeholder="Your Full Name" required>
-
-      <input id="customerPhone"
-        type="tel" placeholder="Contact Number"
-        pattern="[0-9]{10}" maxlength="10" required>
-
-      <textarea id="customerAddress"
-        placeholder="Full Delivery Address"
-        rows="4" required></textarea>
-
-      <textarea id="orderNote"
-        placeholder="Any special instructions (optional)"
-        rows="2"></textarea>
-
-      <button type="submit" class="btn">
-        Order on WhatsApp
-      </button>
-    </form>
-  </div>
-</section>
-
-<div id="zoomModal" onclick="closeZoom()">
-  <span class="close">&times;</span>
-  <img id="zoomImage" onclick="event.stopPropagation();this.style.transform=this.style.transform==='scale(1.5)'?'scale(1)':'scale(1.5)'">
-</div>
-
-<footer>
-  <h2><span>BREWBOX</span></h2>
-  <p>Jewellery That Defines Your Style</p>
-  <p>© 2026 BREWBOX. All Rights Reserved.</p>
-</footer>
-
+<div class="topbar">Welcome to Brewbox • Great finds, everyday value</div>
+<header><div class="head">
+<img class="logo" src="brewbox-logo.png" alt="Brewbox logo">
+<div class="search"><input id="search" placeholder="Search products..." oninput="renderProducts()"><button onclick="renderProducts()">Search</button></div>
+<button class="cartbtn" onclick="document.getElementById('cart').scrollIntoView({behavior:'smooth'})">🛒 Cart (<span id="count">0</span>)</button>
+</div></header>
+<section class="hero"><div><h1>Everything you need.<br>Delivered with ease.</h1><p>Discover everyday essentials and exciting finds at Brewbox.</p><button class="cta" onclick="document.getElementById('shop').scrollIntoView({behavior:'smooth'})">Shop Now →</button></div><div class="hero-art">🛍️</div></section>
+<main class="wrap">
+<section id="shop"><div class="sectionhead"><h2>Shop by Category</h2><span>Explore Brewbox</span></div><div class="cats"><button class="cat" onclick="filterCat('All')">All Products</button><button class="cat" onclick="filterCat('Home')">🏠 Home</button><button class="cat" onclick="filterCat('Lifestyle')">✨ Lifestyle</button><button class="cat" onclick="filterCat('Gadgets')">📱 Gadgets</button><button class="cat" onclick="filterCat('Fashion')">👕 Fashion</button></div>
+<div class="sectionhead"><h2>Featured Products</h2><span>Demo products — edit in index.html</span></div><div class="products" id="products"></div></section>
+<section class="cartpanel" id="cart"><div class="sectionhead"><h2>Your Cart & Order</h2><span id="total">Total: ₹0</span></div><div id="cartitems"><p class="empty">Your cart is empty. Add a product to begin.</p></div>
+<div class="checkout"><input id="customer" placeholder="Your full name *" required><input id="phone" type="tel" placeholder="Mobile number *" required><input id="city" placeholder="City / PIN code *" required><input id="email" type="email" placeholder="Email (optional)"><textarea id="address" placeholder="Delivery address / landmark *"></textarea>
+<div class="locrow"><button class="locbtn" onclick="getLocation()">📍 Share Current Location</button><span class="locstatus" id="locstatus">Location is optional; browser permission is required.</span></div>
+<textarea id="remarks" placeholder="Order notes (optional)"></textarea><button class="orderbtn" onclick="placeOrder()">Place Order on WhatsApp</button><p class="note">When you place an order, WhatsApp opens with your cart, contact and delivery details for sending to Brewbox. Your location is shared only if you tap the location button and allow browser access. Location works on HTTPS websites or localhost; this static site does not store customer data on a server.</p></div></section>
+</main><footer><img src="brewbox-logo.png" alt="Brewbox"><p>Shop Smart. Live Better. | Brewbox</p></footer>
 <script>
-const WHATSAPP_NUMBER = "918355094334";
-
-const products = [
-  {
-    id: 1,
-    name: "Golden Necklace",
-    price: 2499,
-    image: "https://images.unsplash.com/photo-1599643478518-a784e5dc4c8f?w=700",
-    description: "Elegant golden necklace for special occasions."
-  },
-  {
-    id: 2,
-    name: "Diamond Earrings",
-    price: 1599,
-    image: "https://images.unsplash.com/photo-1535632066927-ab7c9ab60908?w=700",
-    description: "Beautiful earrings with a premium look."
-  },
-  {
-    id: 3,
-    name: "Luxury Ring",
-    price: 999,
-    image: "https://images.unsplash.com/photo-1605100804763-247f67b3557e?w=700",
-    description: "A stylish ring for everyday elegance."
-  },
-  {
-    id: 4,
-    name: "Gold Bracelet",
-    price: 1899,
-    image: "https://images.unsplash.com/photo-1611591437281-460bfbe1220a?w=700",
-    description: "Classic bracelet with a beautiful finish."
-  },
-  {
-    id: 5,
-    name: "Pearl Necklace",
-    price: 2199,
-    image: "https://images.unsplash.com/photo-1611652022419-a9419f74343d?w=700",
-    description: "Graceful pearl-inspired necklace."
-  },
-  {
-    id: 6,
-    name: "Fashion Pendant",
-    price: 1299,
-    image: "https://images.unsplash.com/photo-1617038220319-276d3cfab638?w=700",
-    description: "A beautiful pendant for your collection."
-  }
+// IMPORTANT: Replace with your WhatsApp number including country code, digits only (e.g. 919876543210)
+const WHATSAPP_NUMBER = "91XXXXXXXXXX";
+const products=[
+{id:1,name:"Everyday Home Organizer",cat:"Home",price:499,emoji:"🧺"},
+{id:2,name:"Smart Lifestyle Bottle",cat:"Lifestyle",price:299,emoji:"🥤"},
+{id:3,name:"Wireless Mini Gadget",cat:"Gadgets",price:799,emoji:"🎧"},
+{id:4,name:"Classic Casual T-Shirt",cat:"Fashion",price:399,emoji:"👕"},
+{id:5,name:"Premium Desk Lamp",cat:"Home",price:699,emoji:"💡"},
+{id:6,name:"Travel Essentials Kit",cat:"Lifestyle",price:549,emoji:"🧳"},
+{id:7,name:"Mobile Stand & Holder",cat:"Gadgets",price:199,emoji:"📱"},
+{id:8,name:"Everyday Backpack",cat:"Fashion",price:899,emoji:"🎒"}
 ];
-
-let cart = [];
-
-function getReviews(id) {
-  return JSON.parse(
-    localStorage.getItem("brewbox_reviews_" + id) || "[]"
-  );
-}
-
-function showProducts() {
-  const container = document.getElementById("productList");
-
-  container.innerHTML = products.map(p => {
-    const reviews = getReviews(p.id);
-
-    return `
-      <div class="card">
-        <img class="product-image"
-          src="${p.image}"
-          alt="${p.name}"
-          onclick="openZoom('${p.image}')">
-
-        <div class="card-content">
-          <h3>${p.name}</h3>
-          <p>${p.description}</p>
-          <div class="price">₹${p.price}</div>
-
-          <button class="btn"
-            onclick="addToCart(${p.id})">
-            Add to Order
-          </button>
-
-          <button class="review-btn"
-            onclick="writeReview(${p.id})">
-            Write Review
-          </button>
-
-          <div class="review-area">
-            <strong>Customer Reviews (${reviews.length})</strong>
-            ${reviews.map(r => `
-              <div class="review">
-                <b>${escapeHTML(r.name)}</b>
-                <p>${"★".repeat(r.rating)}${"☆".repeat(5-r.rating)}</p>
-                ${escapeHTML(r.comment)}
-              </div>
-            `).join("") || "<p>No reviews yet.</p>"}
-          </div>
-        </div>
-      </div>
-    `;
-  }).join("");
-}
-
-function escapeHTML(value) {
-  return String(value).replace(/[&<>"']/g, c => ({
-    "&":"&amp;", "<":"&lt;", ">":"&gt;",
-    '"':"&quot;", "'":"&#39;"
-  })[c]);
-}
-
-function addToCart(id) {
-  const product = products.find(p => p.id === id);
-  cart.push(product);
-  updateCart();
-  alert(product.name + " added to your order!");
-}
-
-function updateCart() {
-  const list = document.getElementById("cartList");
-
-  if (!cart.length) {
-    list.innerHTML = "No products selected.";
-    return;
-  }
-
-  let total = 0;
-
-  list.innerHTML = cart.map((p, i) => {
-    total += p.price;
-    return `
-      <div>
-        ${i+1}. ${p.name} - ₹${p.price}
-        <button onclick="removeItem(${i})">Remove</button>
-      </div>
-    `;
-  }).join("") + `<hr><b>Total: ₹${total}</b>`;
-}
-
-function removeItem(index) {
-  cart.splice(index, 1);
-  updateCart();
-}
-
-function openZoom(image) {
-  document.getElementById("zoomImage").src = image;
-  document.getElementById("zoomImage").style.transform = "scale(1)";
-  document.getElementById("zoomModal").style.display = "flex";
-}
-
-function closeZoom() {
-  document.getElementById("zoomModal").style.display = "none";
-}
-
-function writeReview(id) {
-  const name = prompt("Enter your name:");
-  if (!name || !name.trim()) return;
-
-  const rating = Number(prompt("Give rating from 1 to 5:"));
-  if (!Number.isInteger(rating) || rating < 1 || rating > 5) {
-    alert("Please enter a rating between 1 and 5.");
-    return;
-  }
-
-  const comment = prompt("Write your review:");
-  if (!comment || !comment.trim()) return;
-
-  const reviews = getReviews(id);
-
-  reviews.push({
-    name: name.trim().slice(0,60),
-    rating,
-    comment: comment.trim().slice(0,500)
-  });
-
-  localStorage.setItem(
-    "brewbox_reviews_" + id,
-    JSON.stringify(reviews)
-  );
-
-  showProducts();
-}
-
-document.getElementById("orderForm")
-.addEventListener("submit", function(e) {
-  e.preventDefault();
-
-  if (!cart.length) {
-    alert("Please add jewellery to your order first!");
-    return;
-  }
-
-  const name = document.getElementById("customerName").value.trim();
-  const phone = document.getElementById("customerPhone").value.trim();
-  const address = document.getElementById("customerAddress").value.trim();
-  const note = document.getElementById("orderNote").value.trim();
-
-  const total = cart.reduce((sum,p) => sum + p.price, 0);
-
-  let message =
-    "🌟 BREWBOX NEW ORDER 🌟\n\n" +
-    "Customer Name: " + name + "\n" +
-    "Contact: " + phone + "\n" +
-    "Address: " + address + "\n\n" +
-    "ORDER DETAILS:\n";
-
-  cart.forEach((p,i) => {
-    message += (i+1) + ". " + p.name +
-      " - ₹" + p.price + "\n";
-  });
-
-  message += "\nTotal Amount: ₹" + total;
-
-  if (note) message += "\nSpecial Instructions: " + note;
-
-  message += "\n\nThank you for shopping with BREWBOX!";
-
-  const whatsappURL =
-    "https://wa.me/" + WHATSAPP_NUMBER +
-    "?text=" + encodeURIComponent(message);
-
-  window.open(whatsappURL, "_blank");
-});
-
-showProducts();
+let category="All",cart={},latitude=null,longitude=null;
+function renderProducts(){let q=document.getElementById('search').value.toLowerCase();document.getElementById('products').innerHTML=products.filter(p=>(category==='All'||p.cat===category)&&p.name.toLowerCase().includes(q)).map(p=>`<article class="product"><div class="pimg">${p.emoji}</div><h3>${p.name}</h3><p class="price">₹${p.price}</p><button class="add" onclick="add(${p.id})">Add to Cart</button></article>`).join('')||'<p>No products found.</p>'}
+function filterCat(c){category=c;renderProducts()}
+function add(id){cart[id]=(cart[id]||0)+1;renderCart()}
+function change(id,n){cart[id]+=n;if(cart[id]<=0)delete cart[id];renderCart()}
+function renderCart(){let items=products.filter(p=>cart[p.id]);document.getElementById('count').textContent=items.reduce((s,p)=>s+cart[p.id],0);document.getElementById('cartitems').innerHTML=items.length?items.map(p=>`<div class="cartitem"><span>${p.name} × ${cart[p.id]}<br><b>₹${p.price*cart[p.id]}</b></span><span class="qty"><button onclick="change(${p.id},-1)">−</button> ${cart[p.id]} <button onclick="change(${p.id},1)">+</button></span></div>`).join(''):'<p class="empty">Your cart is empty. Add a product to begin.';document.getElementById('total').textContent='Total: ₹'+items.reduce((s,p)=>s+p.price*cart[p.id],0)}
+function getLocation(){let s=document.getElementById('locstatus');if(!navigator.geolocation){s.textContent='Geolocation is not supported by this browser.';return}s.textContent='Requesting location permission…';navigator.geolocation.getCurrentPosition(pos=>{latitude=pos.coords.latitude;longitude=pos.coords.longitude;s.textContent='Location captured. It will be included in your WhatsApp order.'},err=>{s.textContent='Location not shared. Please allow permission or enter address manually.'},{enableHighAccuracy:true,timeout:15000})}
+function placeOrder(){let items=products.filter(p=>cart[p.id]);if(!items.length){alert('Please add at least one product.');return}let name=document.getElementById('customer').value.trim(),phone=document.getElementById('phone').value.trim(),city=document.getElementById('city').value.trim(),address=document.getElementById('address').value.trim();if(!name||!phone||!city||!address){alert('Please fill name, mobile, city/PIN and delivery address.');return}
+let total=items.reduce((s,p)=>s+p.price*cart[p.id],0);let msg=`🛍️ *NEW BREWBOX ORDER*%0A%0A*Customer:* ${name}%0A*Mobile:* ${phone}%0A*City/PIN:* ${city}%0A*Address:* ${address}%0A%0A*Items:*%0A${items.map(p=>`• ${p.name} x${cart[p.id]} = ₹${p.price*cart[p.id]}`).join('%0A')}%0A%0A*Total: ₹${total}*%0A*Notes:* ${document.getElementById('remarks').value||'None'}`;
+if(latitude!==null&&longitude!==null)msg+=`%0A*Current location:* https://maps.google.com/?q=${latitude},${longitude}`;
+msg+=`%0A*Website:* Brewbox`;
+if(!/^91\d{10}$/.test(WHATSAPP_NUMBER)){alert('Website setup needed: replace WHATSAPP_NUMBER in index.html with your 10-digit WhatsApp number including 91 country code.');return}
+window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(decodeURIComponent(msg.replace(/%0A/g,'\n')))}`,'_blank');}
+renderProducts();renderCart();
 </script>
-
-</body>
-</html>
+</body></html>
