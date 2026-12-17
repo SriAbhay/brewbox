@@ -51,8 +51,8 @@ const products=[
 {id:5,name:"Premium Desk Lamp",cat:"Home",price:699,emoji:"💡"},
 {id:6,name:"Travel Essentials Kit",cat:"Lifestyle",price:549,emoji:"🧳"},
 {id:7,name:"Mobile Stand & Holder",cat:"Gadgets",price:199,emoji:"📱"},
-{id:8,name:"Everyday Backpack",cat:"Fashion",price:899,emoji:"🎒"}
-{id:9,name:"Special Backpack",cat:"Fashion",price:1299,emoji:"🎒"}
+{id:8,name:"Everyday Backpack",cat:"Fashion",price:899,emoji:"🎒"},
+{id:9,name:"Special Backpack",cat:"Fashion",price:1299,emoji:"🎒"},
 ];
 let category="All",cart={},latitude=null,longitude=null;
 function renderProducts(){let q=document.getElementById('search').value.toLowerCase();document.getElementById('products').innerHTML=products.filter(p=>(category==='All'||p.cat===category)&&p.name.toLowerCase().includes(q)).map(p=>`<article class="product"><div class="pimg">${p.emoji}</div><h3>${p.name}</h3><p class="price">₹${p.price}</p><button class="add" onclick="add(${p.id})">Add to Cart</button></article>`).join('')||'<p>No products found.</p>'}
