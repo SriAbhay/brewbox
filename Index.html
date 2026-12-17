@@ -64,8 +64,8 @@ function placeOrder(){let items=products.filter(p=>cart[p.id]);if(!items.length)
 let total=items.reduce((s,p)=>s+p.price*cart[p.id],0);let msg=`🛍️ *NEW BREWBOX ORDER*%0A%0A*Customer:* ${name}%0A*Mobile:* ${phone}%0A*City/PIN:* ${city}%0A*Address:* ${address}%0A%0A*Items:*%0A${items.map(p=>`• ${p.name} x${cart[p.id]} = ₹${p.price*cart[p.id]}`).join('%0A')}%0A%0A*Total: ₹${total}*%0A*Notes:* ${document.getElementById('remarks').value||'None'}`;
 if(latitude!==null&&longitude!==null)msg+=`%0A*Current location:* https://maps.google.com/?q=${latitude},${longitude}`;
 msg+=`%0A*Website:* Brewbox`;
-if(!/^91\d{10}$/.test(WHATSAPP_NUMBER)){alert('Website setup needed: replace WHATSAPP_NUMBER in index.html with your 10-digit WhatsApp number including 91 country code.');return}
-window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(decodeURIComponent(msg.replace(/%0A/g,'\n')))}`,'_blank');}
+if(!/^91\d{10}$/.test(918355094334)){alert('Website setup needed: replace WHATSAPP_NUMBER in index.html with your 10-digit WhatsApp number including 91 country code.');return}
+window.open(`https://wa.me/${918355094334}?text=${encodeURIComponent(decodeURIComponent(msg.replace(/%0A/g,'\n')))}`,'_blank');}
 renderProducts();renderCart();
 </script>
 </body></html>
