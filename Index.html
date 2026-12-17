@@ -34,12 +34,12 @@ footer{background:var(--navy);color:#dbeafe;padding:25px;text-align:center;margi
 <section class="hero"><div><h1>Everything you need.<br>Delivered with ease.</h1><p>Discover everyday essentials and exciting finds at Brewbox.</p><button class="cta" onclick="document.getElementById('shop').scrollIntoView({behavior:'smooth'})">Shop Now →</button></div><div class="hero-art">🛍️</div></section>
 <main class="wrap">
 <section id="shop"><div class="sectionhead"><h2>Shop by Category</h2><span>Explore Brewbox</span></div><div class="cats"><button class="cat" onclick="filterCat('All')">All Products</button><button class="cat" onclick="filterCat('Home')">🏠 Home</button><button class="cat" onclick="filterCat('Lifestyle')">✨ Lifestyle</button><button class="cat" onclick="filterCat('Gadgets')">📱 Gadgets</button><button class="cat" onclick="filterCat('Fashion')">👕 Fashion</button></div>
-<div class="sectionhead"><h2>Featured Products</h2><span>Available Products only</span></div><div class="products" id="products"></div></section>
+<div class="sectionhead"><h2>Featured Products</h2><span>Demo products — edit in index.html</span></div><div class="products" id="products"></div></section>
 <section class="cartpanel" id="cart"><div class="sectionhead"><h2>Your Cart & Order</h2><span id="total">Total: ₹0</span></div><div id="cartitems"><p class="empty">Your cart is empty. Add a product to begin.</p></div>
 <div class="checkout"><input id="customer" placeholder="Your full name *" required><input id="phone" type="tel" placeholder="Mobile number *" required><input id="city" placeholder="City / PIN code *" required><input id="email" type="email" placeholder="Email (optional)"><textarea id="address" placeholder="Delivery address / landmark *"></textarea>
 <div class="locrow"><button class="locbtn" onclick="getLocation()">📍 Share Current Location</button><span class="locstatus" id="locstatus">Location is optional; browser permission is required.</span></div>
 <textarea id="remarks" placeholder="Order notes (optional)"></textarea><button class="orderbtn" onclick="placeOrder()">Place Order on WhatsApp</button><p class="note">When you place an order, WhatsApp opens with your cart, contact and delivery details for sending to Brewbox. Your location is shared only if you tap the location button and allow browser access. Location works on HTTPS websites or localhost; this static site does not store customer data on a server.</p></div></section>
-</main><footer><img src="brewbox-logo.png" alt="Brewbox"><p>Shop Smart. Live Better. | Brewbox | Created@Abhishali</p></footer>
+</main><footer><img src="brewbox-logo.png" alt="Brewbox"><p>Shop Smart. Live Better. | Brewbox</p></footer>
 <script>
 // IMPORTANT: Replace with your WhatsApp number including country code, digits only (e.g. 919876543210)
 const WHATSAPP_NUMBER = "91XXXXXXXXXX";
@@ -64,8 +64,8 @@ function placeOrder(){let items=products.filter(p=>cart[p.id]);if(!items.length)
 let total=items.reduce((s,p)=>s+p.price*cart[p.id],0);let msg=`🛍️ *NEW BREWBOX ORDER*%0A%0A*Customer:* ${name}%0A*Mobile:* ${phone}%0A*City/PIN:* ${city}%0A*Address:* ${address}%0A%0A*Items:*%0A${items.map(p=>`• ${p.name} x${cart[p.id]} = ₹${p.price*cart[p.id]}`).join('%0A')}%0A%0A*Total: ₹${total}*%0A*Notes:* ${document.getElementById('remarks').value||'None'}`;
 if(latitude!==null&&longitude!==null)msg+=`%0A*Current location:* https://maps.google.com/?q=${latitude},${longitude}`;
 msg+=`%0A*Website:* Brewbox`;
-if(!/^91\d{10}$/.test(918355094334)){alert('Website setup needed: replace WHATSAPP_NUMBER in index.html with your 10-digit WhatsApp number including 91 country code.');return}
-window.open(`https://wa.me/${918355094334}?text=${encodeURIComponent(decodeURIComponent(msg.replace(/%0A/g,'\n')))}`,'_blank');}
+if(!/^91\d{10}$/.test(WHATSAPP_NUMBER)){alert('Website setup needed: replace WHATSAPP_NUMBER in index.html with your 10-digit WhatsApp number including 91 country code.');return}
+window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(decodeURIComponent(msg.replace(/%0A/g,'\n')))}`,'_blank');}
 renderProducts();renderCart();
 </script>
 </body></html>
